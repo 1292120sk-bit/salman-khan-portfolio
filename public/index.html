@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Salman Khan — Project Associate, IT & Office Administration. Modern portfolio with live database.">
+  <title>Salman Khan — Portfolio</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563eb'/><text x='50' y='68' font-size='52' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'>SK</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+  <div class="bg-glow bg-glow-3"></div>
+
+  <header class="navbar" id="navbar">
+    <a class="logo" href="#home"><span class="logo-mark">SK</span><span class="logo-text">Salman<span>Khan</span></span></a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" title="Toggle theme" aria-label="Toggle theme">🌙</button>
+      <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="badge"><span class="pulse-dot"></span> Available for opportunities</div>
+          <h1>Hi, I'm <span class="gradient-text" id="heroName">Salman Khan</span> <span class="wave">👋</span></h1>
+          <h2 class="hero-title" id="heroTitle">Project Associate · IT &amp; Office Administration</h2>
+          <p class="hero-tagline" id="heroTagline"></p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn btn-primary">Let's Talk <span>→</span></a>
+            <a href="#experience" class="btn btn-ghost">My Journey</a>
+          </div>
+          <div class="hero-stats" id="heroStats"></div>
+        </div>
+        <div class="hero-visual reveal">
+          <div class="avatar-frame">
+            <div class="avatar-ring"></div>
+            <img id="heroPhoto" src="/assets/photo.jpeg" alt="Salman Khan" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+            <div class="avatar-fallback" style="display:none">SK</div>
+            <div class="float-card float-1"><span>💼</span><div><strong id="floatRole">Project Associate</strong><small>DGIPR Peshawar</small></div></div>
+            <div class="float-card float-2"><span>🎓</span><div><strong>BS Computer Science</strong><small>CGPA 3.31 / 4.00</small></div></div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" class="scroll-hint" aria-label="Scroll down">↓</a>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-kicker">01 / About</span><h2>A bit <span class="gradient-text">about me</span></h2></div>
+        <div class="about-grid">
+          <div class="card about-card reveal">
+            <p id="aboutText"></p>
+            <div class="about-tags" id="aboutTags"></div>
+          </div>
+          <div class="card info-card reveal">
+            <h3>Quick Info</h3>
+            <div id="quickInfo"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-kicker">02 / Career</span><h2>Work <span class="gradient-text">experience</span></h2></div>
+        <div class="timeline" id="experienceList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-kicker">03 / Learning</span><h2>Education &amp; <span class="gradient-text">qualifications</span></h2></div>
+        <div class="cards-grid" id="educationList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-kicker">04 / Toolkit</span><h2>Skills &amp; <span class="gradient-text">languages</span></h2></div>
+        <div class="filter-tabs" id="skillFilters"></div>
+        <div class="skills-wrap reveal" id="skillsList"></div>
+        <div class="cards-grid small-grid" id="languagesList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head reveal"><span class="section-kicker">05 / Say Hello</span><h2>Get in <span class="gradient-text">touch</span></h2></div>
+        <div class="contact-grid">
+          <div class="card contact-info reveal">
+            <p class="contact-lead">Have a job opportunity, project, or just want to connect? Drop a message — it goes straight into my portfolio's live database.</p>
+            <div id="contactLinks"></div>
+            <div class="db-note"><span class="pulse-dot"></span> Messages are stored live in SQLite</div>
+          </div>
+          <div class="card form-card reveal">
+            <form id="contactForm">
+              <label>Your Name <input name="name" type="text" required minlength="2" maxlength="100" placeholder="e.g. Ahmed"></label>
+              <label>Email Address <input name="email" type="email" required maxlength="150" placeholder="you@example.com"></label>
+              <label>Message <textarea name="body" required minlength="5" maxlength="2000" rows="5" placeholder="Write your message here..."></textarea></label>
+              <button class="btn btn-primary btn-full" type="submit" id="submitBtn">Send Message <span>→</span></button>
+              <div class="form-status" id="formStatus" role="status"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><span class="logo-mark small">SK</span> <strong id="footerName">Salman Khan</strong> · <span id="year"></span></div>
+      <div class="footer-meta"><span class="live-pill">● LIVE</span> <span id="footerViews">0</span> visits · Powered by SQLite</div>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
