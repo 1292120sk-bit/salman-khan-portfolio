@@ -1,0 +1,170 @@
+{
+  "profile": {
+    "id": 1,
+    "name": "Salman Khan",
+    "title": "Project Associate · IT & Office Administration",
+    "tagline": "Organized, detail-driven & always ready to learn.",
+    "about": "BS Computer Science graduate with hands-on experience in office management, record keeping, data entry, document management and customer service. Skilled in MS Office, Excel, Google Sheets, web technologies and social media platforms. Hardworking, organized, quick to learn and able to communicate effectively.",
+    "location": "P/O Behlola, Dist. & Tehsil Charsadda, KPK, Pakistan",
+    "phone": "+92 303 91990456",
+    "email": "sk6319622@gmail.com",
+    "photo": "assets/photo.jpeg",
+    "updated_at": "2026-12-24 15:05:27"
+  },
+  "experience": [
+    {
+      "id": 1,
+      "role": "Project Associate",
+      "org": "DGIPR Department Peshawar",
+      "period": "Oct 2026 – Present",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "role": "Assistant Office Manager",
+      "org": "Telecommunication Company",
+      "period": "May 2026 – Oct 2026",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "role": "Customer Service Representative",
+      "org": "Fusion Marketing",
+      "period": "Sep 2025 – Nov 2025",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "role": "Customer Service Representative",
+      "org": "Estate Founder Group of Companies",
+      "period": "Aug 2025 – Sep 2025",
+      "sort_order": 4
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "degree": "BS Computer Science",
+      "institute": "Bacha Khan University, Charsadda",
+      "period": "2020 – 2025",
+      "score": "CGPA 3.31 / 4.00",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "degree": "Diploma in Information Technology",
+      "institute": "KPBTE Peshawar",
+      "period": "2021 – 2022",
+      "score": "1091 / 1400",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "degree": "FSc Computer Science",
+      "institute": "BISE Peshawar",
+      "period": "2020 – 2022",
+      "score": "924 / 1100",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "degree": "Matric in Science",
+      "institute": "BISE Peshawar",
+      "period": "2018 – 2020",
+      "score": "707 / 1100",
+      "sort_order": 4
+    }
+  ],
+  "skills": [
+    {
+      "id": 1,
+      "name": "Office Management",
+      "category": "Administration",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "name": "Record Keeping",
+      "category": "Administration",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "name": "Data Entry & Document Management",
+      "category": "Administration",
+      "sort_order": 3
+    },
+    {
+      "id": 4,
+      "name": "MS Office & Excel",
+      "category": "Tools",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "name": "Google Sheets",
+      "category": "Tools",
+      "sort_order": 5
+    },
+    {
+      "id": 6,
+      "name": "Web Technologies",
+      "category": "Technical",
+      "sort_order": 6
+    },
+    {
+      "id": 7,
+      "name": "Social Media Platforms",
+      "category": "Digital",
+      "sort_order": 7
+    },
+    {
+      "id": 8,
+      "name": "Effective Communication",
+      "category": "Soft Skills",
+      "sort_order": 8
+    },
+    {
+      "id": 9,
+      "name": "Teamwork",
+      "category": "Soft Skills",
+      "sort_order": 9
+    },
+    {
+      "id": 10,
+      "name": "Time Management",
+      "category": "Soft Skills",
+      "sort_order": 10
+    },
+    {
+      "id": 11,
+      "name": "Problem Solving",
+      "category": "Soft Skills",
+      "sort_order": 11
+    },
+    {
+      "id": 12,
+      "name": "Critical Thinking",
+      "category": "Soft Skills",
+      "sort_order": 12
+    }
+  ],
+  "languages": [
+    {
+      "id": 1,
+      "name": "Pashto",
+      "level": "Fluent"
+    },
+    {
+      "id": 2,
+      "name": "Urdu",
+      "level": "Fluent"
+    },
+    {
+      "id": 3,
+      "name": "English",
+      "level": "Intermediate"
+    }
+  ],
+  "views": 0
+}
