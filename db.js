@@ -67,46 +67,59 @@ CREATE TABLE IF NOT EXISTS stats (
 );
 `);
 
+// Latest published snapshot in the repo. Used to auto-seed the DB on free hosts
+// (Render free / ephemeral filesystem) so restarts never lose published content.
+function loadSnapshot() {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(__dirname, 'portfolio.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+const SNAP = loadSnapshot();
+
 function seed() {
   const hasProfile = db.prepare('SELECT 1 FROM profile WHERE id = 1').get();
   if (!hasProfile) {
+    const p = SNAP?.profile || {};
     db.prepare(`INSERT INTO profile
       (id, name, title, tagline, about, location, phone, email, photo, updated_at)
       VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))`).run(
-      'Salman Khan',
-      'Project Associate · IT & Office Administration',
-      'Organized, detail-driven & always ready to learn.',
-      'BS Computer Science graduate with hands-on experience in office management, record keeping, data entry, document management and customer service. Skilled in MS Office, Excel, Google Sheets, web technologies and social media platforms. Hardworking, organized, quick to learn and able to communicate effectively.',
-      'P/O Behlola, Dist. & Tehsil Charsadda, KPK, Pakistan',
-      '+92 303 91990456',
-      'sk6319622@gmail.com',
-      '/assets/photo.jpeg'
+      p.name || 'Salman Khan',
+      p.title || 'Project Associate · IT & Office Administration',
+      p.tagline || 'Organized, detail-driven & always ready to learn.',
+      p.about || 'BS Computer Science graduate with hands-on experience in office management, record keeping, data entry, document management and customer service.',
+      p.location || 'P/O Behlola, Dist. & Tehsil Charsadda, KPK, Pakistan',
+      p.phone || '+92 303 91990456',
+      p.email || 'sk6319622@gmail.com',
+      p.photo || '/assets/photo.jpeg'
     );
   }
 
   if (!db.prepare('SELECT 1 FROM experience LIMIT 1').get()) {
-    const ins = db.prepare('INSERT INTO experience (role, org, period, sort_order) VALUES (?, ?, ?, ?)');
-    [
+    const rows = SNAP?.experience?.length ? SNAP.experience.map(r => [r.role, r.org, r.period, r.sort_order ?? 99]) : [
       ['Project Associate', 'DGIPR Department Peshawar', 'Oct 2026 – Present', 1],
       ['Assistant Office Manager', 'Telecommunication Company', 'May 2026 – Oct 2026', 2],
       ['Customer Service Representative', 'Fusion Marketing', 'Sep 2025 – Nov 2025', 3],
       ['Customer Service Representative', 'Estate Founder Group of Companies', 'Aug 2025 – Sep 2025', 4],
-    ].forEach(r => ins.run(...r));
+    ];
+    const ins = db.prepare('INSERT INTO experience (role, org, period, sort_order) VALUES (?, ?, ?, ?)');
+    rows.forEach(r => ins.run(...r));
   }
 
   if (!db.prepare('SELECT 1 FROM education LIMIT 1').get()) {
-    const ins = db.prepare('INSERT INTO education (degree, institute, period, score, sort_order) VALUES (?, ?, ?, ?, ?)');
-    [
+    const rows = SNAP?.education?.length ? SNAP.education.map(r => [r.degree, r.institute, r.period, r.score ?? '', r.sort_order ?? 99]) : [
       ['BS Computer Science', 'Bacha Khan University, Charsadda', '2020 – 2025', 'CGPA 3.31 / 4.00', 1],
       ['Diploma in Information Technology', 'KPBTE Peshawar', '2021 – 2022', '1091 / 1400', 2],
       ['FSc Computer Science', 'BISE Peshawar', '2020 – 2022', '924 / 1100', 3],
       ['Matric in Science', 'BISE Peshawar', '2018 – 2020', '707 / 1100', 4],
-    ].forEach(r => ins.run(...r));
+    ];
+    const ins = db.prepare('INSERT INTO education (degree, institute, period, score, sort_order) VALUES (?, ?, ?, ?, ?)');
+    rows.forEach(r => ins.run(...r));
   }
 
   if (!db.prepare('SELECT 1 FROM skills LIMIT 1').get()) {
-    const ins = db.prepare('INSERT INTO skills (name, category, sort_order) VALUES (?, ?, ?)');
-    [
+    const rows = SNAP?.skills?.length ? SNAP.skills.map(r => [r.name, r.category ?? 'Core', r.sort_order ?? 99]) : [
       ['Office Management', 'Administration', 1],
       ['Record Keeping', 'Administration', 2],
       ['Data Entry & Document Management', 'Administration', 3],
@@ -119,12 +132,17 @@ function seed() {
       ['Time Management', 'Soft Skills', 10],
       ['Problem Solving', 'Soft Skills', 11],
       ['Critical Thinking', 'Soft Skills', 12],
-    ].forEach(r => ins.run(...r));
+    ];
+    const ins = db.prepare('INSERT INTO skills (name, category, sort_order) VALUES (?, ?, ?)');
+    rows.forEach(r => ins.run(...r));
   }
 
   if (!db.prepare('SELECT 1 FROM languages LIMIT 1').get()) {
+    const rows = SNAP?.languages?.length ? SNAP.languages.map(r => [r.name, r.level]) : [
+      ['Pashto', 'Fluent'], ['Urdu', 'Fluent'], ['English', 'Intermediate'],
+    ];
     const ins = db.prepare('INSERT INTO languages (name, level) VALUES (?, ?)');
-    [['Pashto', 'Fluent'], ['Urdu', 'Fluent'], ['English', 'Intermediate']].forEach(r => ins.run(...r));
+    rows.forEach(r => ins.run(...r));
   }
 
   db.prepare("INSERT OR IGNORE INTO stats (key, value) VALUES ('page_views', 0)").run();

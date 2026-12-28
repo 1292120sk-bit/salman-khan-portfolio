@@ -1,14 +1,16 @@
+# Free plan: no credit card, no paid persistent disk.
+# On restart the SQLite DB is re-seeded from portfolio.json (latest published snapshot).
 services:
   - type: web
     name: salman-khan-portfolio
     runtime: node
+    plan: free
     startCommand: node server.js
+    healthCheckPath: /api/portfolio
     envVars:
+      - key: NODE_VERSION
+        value: "22"
       - key: ADMIN_PASSWORD
         sync: false
       - key: DATA_DIR
-        value: /app/data
-    disk:
-      name: portfolio-data
-      mountPath: /app/data
-      sizeGB: 1
+        value: /tmp/portfolio-data
